@@ -1,0 +1,6 @@
+sources/
+work/
+site/*.jpg
+samples*
+__pycache__
+.DS_Store
