@@ -16,7 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from brasch_config import (  # noqa: E402
@@ -70,7 +70,7 @@ def render_one(index: int, item: dict, out_dir: Path) -> dict:
     if not src.is_file():
         raise SystemExit(f"missing source {src} (run fetch_brasch.py first)")
     with Image.open(src) as im:
-        img, info = render_fit(im)
+        img, info = render_fit(ImageOps.exif_transpose(im))
     img.save(out_dir / f"{index}.jpg", "JPEG", quality=JPEG_QUALITY, optimize=True)
     return info
 

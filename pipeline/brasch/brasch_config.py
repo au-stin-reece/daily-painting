@@ -28,6 +28,7 @@ SERIES_FACT = (
     "flowers and broad brushstroke ribbons arranged like ikebana."
 )
 
+PLACEHOLDER_HOST = "https://example.vercel.app"  # the .env.example value
 PATH_RE = re.compile(r"^b-[0-9a-fA-F]{32,}$")
 
 
@@ -85,8 +86,8 @@ def load_config(env: dict[str, str] | None = None) -> Config:
         )
     if not host.startswith("https://"):
         raise ConfigError("BRASCH_HOST must start with https://. Refusing to run.")
-    if "example" in host or "REPLACE" in path:
-        raise ConfigError("BRASCH_HOST/BRASCH_PATH still hold the .env.example placeholders.")
+    if host == PLACEHOLDER_HOST:
+        raise ConfigError("BRASCH_HOST is still the .env.example placeholder. Refusing to run.")
     return Config(host=host, path=path)
 
 

@@ -8,7 +8,8 @@ __pycache__
 
 # Studio Brasch variant: images, private config and built output are never committed.
 build/
-pipeline/brasch/.env
+pipeline/brasch/.env*
+!pipeline/brasch/.env.example
 pipeline/brasch/*.env
 *Brasch*.shortcut
 *brasch*.shortcut

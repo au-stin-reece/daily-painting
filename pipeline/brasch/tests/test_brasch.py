@@ -53,6 +53,39 @@ def test_blob_touching_top_raises_seam_mismatch():
     assert info["seam_mismatch"] > 10  # clean art scores ~0
 
 
+def _line_render(width):
+    src = Image.new("RGB", (1418, 1773), BACKDROP)
+    draw = ImageDraw.Draw(src)
+    draw.rectangle((700, 0, 700 + width - 1, 900), fill=(30, 30, 30))  # twig touching the top edge
+    draw.ellipse((300, 800, 1100, 1700), fill=BLOB)
+    out, info = render_fit(src)
+    top = info["art_box"][1]
+    scale = 1206 / 1418
+    return src, np.asarray(out).astype(float), top, int(700 * scale), int((700 + width) * scale)
+
+
+def test_line_touching_top_does_not_streak():
+    src, o, top, x0, x1 = _line_render(24)
+    above = o[top - 60 : top - 5]
+    # the line's interior columns stay at the backdrop colour above the seam (no dark streak)
+    col_dev = np.abs(above[:, x0 + 4 : x1 - 4] - BACKDROP).mean(axis=(0, 2))
+    assert col_dev.max() < 3, col_dev
+    # art rows are the resized artwork, untouched
+    expected = np.asarray(src.resize((1206, 2622 - top), Image.Resampling.LANCZOS)).astype(float)
+    assert np.array_equal(o[top:], expected)
+    assert o[top : top + 50, x0 + 3 : x1 - 3].max() < 60  # the twig is still there in the art
+
+
+def test_thin_line_streak_is_mostly_suppressed():
+    # A ~5px twig is all border columns, where the keep mask is softened (sigma 2.5),
+    # so a faint residual remains; it must be a small fraction of the edge's contrast.
+    _, o, top, x0, x1 = _line_render(6)
+    edge_dev = np.abs(o[top : top + 8, x0:x1].mean(axis=0) - BACKDROP).mean(axis=1).max()
+    above_dev = np.abs(o[top - 60 : top - 5, x0 - 2 : x1 + 2] - BACKDROP).mean(axis=(0, 2)).max()
+    assert edge_dev > 150
+    assert above_dev < 0.15 * edge_dev, (above_dev, edge_dev)
+
+
 def test_too_tall_art_is_rejected():
     with pytest.raises(ValueError):
         render_fit(Image.new("RGB", (1000, 2000), BACKDROP))
@@ -64,9 +97,11 @@ def test_too_tall_art_is_rejected():
     "day, count, expected",
     [
         (dt.date(2027, 1, 1), 101, 1),
+        (dt.date(2026, 4, 10), 100, 0),     # day 100
+        (dt.date(2026, 4, 11), 100, 1),     # day 101
+        (dt.date(2026, 12, 8), 100, 42),    # day 342
+        (dt.date(2028, 12, 31), 100, 66),   # leap year, day 366
         (dt.date(2026, 4, 11), 101, 0),     # day 101
-        (dt.date(2026, 4, 12), 101, 1),     # day 102
-        (dt.date(2026, 12, 8), 101, 342 % 101),
         (dt.date(2026, 12, 31), 101, 365 % 101),
         (dt.date(2028, 12, 31), 101, 366 % 101),  # leap year, day 366 -> 63
         (dt.date(2028, 12, 31), 90, 6),
@@ -79,6 +114,9 @@ def test_daily_index(day, count, expected):
 def test_day_366_is_in_range():
     assert dt.date(2028, 12, 31).timetuple().tm_yday == 366
     assert brasch_config.daily_index(dt.date(2028, 12, 31), 101) == 63
+    count = len(brasch_config.load_curation())
+    for day in (dt.date(2028, 1, 1), dt.date(2028, 12, 31)):
+        assert 0 <= brasch_config.daily_index(day, count) < count
 
 
 # (c) manifest -----------------------------------------------------------------
@@ -87,7 +125,8 @@ def test_manifest_shape_matches_live_manifest():
     cfg = brasch_config.Config(host=FAKE_HOST, path=FAKE_PATH)
     items = brasch_config.load_curation()
     m = build_brasch.build_manifest(items, cfg)
-    assert m["count"] == len(items) == 101
+    expected = len(json.loads(brasch_config.CURATION.read_text(encoding="utf-8"))["items"])
+    assert m["count"] == len(items) == expected == len(m["items"])
     assert m["baseUrl"] == f"{FAKE_HOST}/{FAKE_PATH}"
     live = json.loads((brasch_config.REPO / "site" / "manifest.json").read_text(encoding="utf-8"))
     live_keys = set(live[0]) - {"aic_id"}
@@ -132,6 +171,15 @@ def test_build_refuses_bad_path(no_env_file, monkeypatch, path):
     monkeypatch.setenv("BRASCH_PATH", path)
     with pytest.raises(SystemExit):
         build_brasch.main([])
+
+
+def test_placeholder_host_rejected_exactly(no_env_file):
+    with pytest.raises(SystemExit):
+        brasch_config.load_config({"BRASCH_HOST": "https://example.vercel.app", "BRASCH_PATH": FAKE_PATH,
+                                   "BRASCH_ENV_FILE": "/nonexistent"})
+    cfg = brasch_config.load_config({"BRASCH_HOST": "https://my-example-host.vercel.app",
+                                     "BRASCH_PATH": FAKE_PATH, "BRASCH_ENV_FILE": "/nonexistent"})
+    assert cfg.host == "https://my-example-host.vercel.app"
 
 
 def test_env_file_is_read(monkeypatch, tmp_path):

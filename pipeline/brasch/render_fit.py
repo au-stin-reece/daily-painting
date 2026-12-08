@@ -26,6 +26,8 @@ CANVAS = (1206, 2622)  # iPhone 17 Pro
 CLOCK_ZONE = 0.30
 SEAM_BAND = 70
 GRAIN_SIGMA = 1.4
+EDGE_TOL = 10.0   # colour distance below which the art's top edge counts as backdrop
+EDGE_SOFT = 14.0  # width of the fade from 'backdrop' to 'subject'
 
 
 def _gauss_kernel(sigma: float) -> np.ndarray:
@@ -87,6 +89,14 @@ def render_fit(src: Image.Image, canvas: tuple[int, int] = CANVAS, seed: int = 7
     prof, mismatch = backdrop_profile(a)
     calm = _smooth_cols(prof, np.ones(cw, dtype=np.float32), sigma=cw / 4)
     edge = a[:8].mean(axis=0)
+    # Only carry the art's real top edge upward where it IS backdrop. Where a subject
+    # touches the top edge (twig, petal) the edge colour would smear upward as a streak,
+    # so those columns take the backdrop estimate instead (the subject ends cleanly at
+    # the art's own border).
+    dev = np.sqrt(((edge - prof) ** 2).sum(axis=1))
+    keep = np.clip(1.0 - (dev - EDGE_TOL) / EDGE_SOFT, 0.0, 1.0)
+    keep = _smooth_cols(np.repeat(keep[:, None], 3, axis=1).astype(np.float32), np.ones(cw, dtype=np.float32), sigma=2.5)[:, 0]
+    edge = prof + (edge - prof) * keep[:, None]
     rng = np.random.default_rng(seed)
 
     out = np.zeros((ch, cw, 3), dtype=np.float32)
