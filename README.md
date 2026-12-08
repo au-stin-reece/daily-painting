@@ -50,3 +50,23 @@ Create a Personal Automation so the shortcut runs every day.
 ## Images
 
 The paintings are open-access works from the Art Institute of Chicago. They are public domain.
+
+## Studio Brasch variant
+
+A second, private variant of the shortcut uses only images from Studio Brasch's Yohaku series (Anders Brasch-Willumsen, X [@studio_brasch](https://x.com/studio_brasch)). The images are (c) Studio Brasch. They are fetched at build time and are not in this repo. The hosting location (`BRASCH_HOST`) and the unlisted path (`BRASCH_PATH`) are private config. They live in environment variables or the gitignored `pipeline/brasch/.env`; `pipeline/brasch/.env.example` shows the shape with placeholders.
+
+What is committed: `pipeline/brasch/curation.json` (101 public X post ids and media ids, in wallpaper order) and the scripts. Everything the scripts write goes under `build/brasch/`, which is gitignored.
+
+```
+cp pipeline/brasch/.env.example pipeline/brasch/.env   # then fill in the real values
+python3 pipeline/brasch/fetch_brasch.py                 # originals -> build/brasch/sources/
+python3 pipeline/brasch/build_brasch.py                 # renders + manifest -> build/brasch/site/
+SHORTCUTKIT_VENDOR=/path/outside/repo python3 pipeline/brasch/build_shortcut.py [OUT_DIR]
+```
+
+Environment variables set on the command line win over `.env`. Both `fetch_brasch.py` and `build_brasch.py` accept `--only N` for a one-image run (`build_brasch.py --only` skips the manifest).
+
+- `render_fit.py` scales the whole artwork to the 1206x2622 canvas width, bottom-aligns it, and continues the artwork's own backdrop upward behind the clock. Nothing is cropped or altered.
+- `build_brasch.py` writes `build/brasch/site/$BRASCH_PATH/<index>.jpg`, `manifest.json` (`{"count", "baseUrl", "items"}`), `list.json` (the items list alone), plus `build/brasch/site/robots.txt` and `vercel.json` (noindex headers). It refuses to run unless `BRASCH_HOST` is set and `BRASCH_PATH` is `b-` plus at least 32 hex characters.
+- `build_shortcut.py` writes `<OUT_DIR>/Daily Painting Brasch unsigned.shortcut`; `OUT_DIR` defaults to `build/brasch/`. The shortcut downloads the manifest, reads `count` and `baseUrl`, and picks `(day of year) mod count`, so the image count is never hard-coded. It ends with the same Set Wallpaper Photo actions as the main shortcut.
+- Tests: `python3 -m pytest pipeline/brasch/tests` (numpy, Pillow, pytest; no network).
