@@ -4,3 +4,12 @@ site/*.jpg
 samples*
 __pycache__
 .DS_Store
+.pytest_cache/
+
+# Studio Brasch variant: images, private config and built output are never committed.
+build/
+pipeline/brasch/.env*
+!pipeline/brasch/.env.example
+pipeline/brasch/*.env
+*Brasch*.shortcut
+*brasch*.shortcut
