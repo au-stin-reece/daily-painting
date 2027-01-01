@@ -593,26 +593,22 @@
       "sha256": "7e277736b251b7d0e65779acbb4d18eb8fa5409f5250e2c677beec4228ae3c09"
     },
     {
-      "source": "aic",
-      "license": "public domain",
-      "url": "https://www.artic.edu/artworks/142422",
-      "image_url": "https://www.artic.edu/iiif/2/c7c3111b-cbb0-b0ce-19b8-f7ee92c8d839/full/!4000,4000/0/default.jpg",
+      "source": "cma",
+      "license": "CC0",
+      "url": "https://clevelandart.org/art/1938.130",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1938.130/1938.130_print.jpg",
       "catalog": {
-        "id": 142422,
-        "title": "Purple Heron (Ardea purpurea)",
-        "artist_display": "India\nWest Bengal, Kolkata",
-        "date_display": "Company School, c. 1780-1820",
-        "date_start": 1775,
-        "date_end": 1825,
-        "medium_display": "Watercolor on watermarked paper",
-        "place_of_origin": "India",
-        "style_title": "South Asian",
-        "credit_line": "Asian Purchase Campaign Endowment",
-        "dimensions": "63.5 × 47.8 cm (25 × 18 3/4 in.)",
-        "is_public_domain": true,
-        "image_id": "c7c3111b-cbb0-b0ce-19b8-f7ee92c8d839"
+        "id": 117466,
+        "title": "The Oxbow Seen from Mount Holyoke",
+        "artist_title": "Victor de Grailly",
+        "artist_display": "Victor de Grailly (French, 1804–1889), artist",
+        "date_display": "after 1840",
+        "medium_display": "Oil on fabric",
+        "credit_line": "Bequest of Mrs. Henry A. Everett for the Dorothy Burnham Everett Memorial Collection",
+        "description": "",
+        "accession_number": "1938.130"
       },
-      "sha256": "e8ce44008e345826e787fbaa68eccd06e7f78fd87544ae031cf1c721f4ae9136"
+      "sha256": "3e73ec3161d6b03f88c0c5c4dd9134c8a665c2be02873a1e213236260ffda8a1"
     },
     {
       "source": "aic",

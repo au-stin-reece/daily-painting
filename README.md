@@ -14,7 +14,7 @@ The shortcut formats the iPhone's current date with the `D` pattern (day of year
 
 ## Current batch: 2027 Q1
 
-The 2027 Q1 batch contains 14 paintings from the Art Institute of Chicago and 76 CC0 paintings from the Cleveland Museum of Art. The ordered selection and catalog records are in `curation/2027-q1.json`. Rebuild these wallpapers with the same renderer:
+The 2027 Q1 batch contains 13 paintings from the Art Institute of Chicago and 77 CC0 paintings from the Cleveland Museum of Art. The ordered selection and catalog records are in `curation/2027-q1.json`. Rebuild these wallpapers with the same renderer:
 
 ```
 python3 pipeline/build_batch.py curation/2027-q1.json
