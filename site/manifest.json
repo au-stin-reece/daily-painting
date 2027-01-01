@@ -90,17 +90,17 @@
   },
   {
     "index": 6,
-    "title": "Chrysanthemums",
-    "artist": "Pierre-Auguste Renoir",
-    "year": "1881–82",
-    "museum": "Art Institute of Chicago",
-    "url": "https://www.artic.edu/artworks/16617",
+    "title": "Bouquet in a Chinese Vase",
+    "artist": "Odilon Redon",
+    "year": "ca. 1912–14",
+    "museum": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/437378",
     "facts": [
-      "Painted by Pierre-Auguste Renoir, 1881–82.",
+      "Painted by Odilon Redon, ca. 1912–14.",
       "Oil on canvas.",
-      "Art Institute of Chicago, Mr. and Mrs. Martin A. Ryerson Collection."
+      "The Metropolitan Museum of Art, The Mr. and Mrs. Henry Ittleson Jr. Purchase Fund, 1964."
     ],
-    "aic_id": 16617
+    "aic_id": null
   },
   {
     "index": 7,
@@ -119,17 +119,17 @@
   },
   {
     "index": 8,
-    "title": "Still Life: Melon, Fish Jar",
-    "artist": "Imitator of Vincent van Gogh",
-    "year": "c. 1888",
-    "museum": "Art Institute of Chicago",
-    "url": "https://www.artic.edu/artworks/27952",
+    "title": "Still Life with Cake",
+    "artist": "Raphaelle Peale",
+    "year": "1818",
+    "museum": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/11737",
     "facts": [
-      "Painted by Imitator of Vincent van Gogh, c. 1888.",
-      "Oil on panel.",
-      "Art Institute of Chicago, Helen Birch Bartlett Memorial Collection."
+      "Painted by Raphaelle Peale, 1818.",
+      "Oil on wood.",
+      "The Metropolitan Museum of Art, Maria DeWitt Jesup Fund, 1959."
     ],
-    "aic_id": 27952
+    "aic_id": null
   },
   {
     "index": 9,
@@ -263,15 +263,15 @@
   },
   {
     "index": 18,
-    "title": "Murol in the Snow",
-    "artist": "Victor Charreton",
-    "year": "c. 1920",
-    "museum": "Cleveland Museum of Art",
-    "url": "https://clevelandart.org/art/1922.358",
+    "title": "Autumn: The Woodland Pond",
+    "artist": "Narcisse-Virgile Diaz de la Peña",
+    "year": "1867",
+    "museum": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/436192",
     "facts": [
-      "Painted by Victor Charreton, c. 1920.",
+      "Painted by Narcisse-Virgile Diaz de la Peña, 1867.",
       "Oil on canvas.",
-      "Cleveland Museum of Art, Gift of Mrs. Henry A. Everett for the Dorothy Burnham Everett Memorial Collection."
+      "The Metropolitan Museum of Art, Mr. and Mrs. Isaac D. Fletcher Collection, Bequest of Isaac D. Fletcher, 1917."
     ],
     "aic_id": null
   },
@@ -539,15 +539,15 @@
   },
   {
     "index": 37,
-    "title": "Niagara Falls",
-    "artist": "Augustin Satra",
-    "year": "c. 1906–9",
-    "museum": "Cleveland Museum of Art",
-    "url": "https://clevelandart.org/art/1919.32",
+    "title": "Sunset on the Sea",
+    "artist": "John Frederick Kensett",
+    "year": "1872",
+    "museum": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/11325",
     "facts": [
-      "Painted by Augustin Satra, c. 1906–9.",
+      "Painted by John Frederick Kensett, 1872.",
       "Oil on canvas.",
-      "Cleveland Museum of Art, Gift of Mrs. M. Satra, in memory of her husband."
+      "The Metropolitan Museum of Art, Gift of Thomas Kensett, 1874."
     ],
     "aic_id": null
   },
@@ -1153,16 +1153,15 @@
   },
   {
     "index": 79,
-    "title": "White Flower",
-    "artist": "Georgia O'Keeffe",
-    "year": "1929",
-    "museum": "Cleveland Museum of Art",
-    "url": "https://clevelandart.org/art/1930.2162",
+    "title": "Hummingbird and Apple Blossoms",
+    "artist": "Martin Johnson Heade",
+    "year": "1875",
+    "museum": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/11051",
     "facts": [
-      "Painted by Georgia O'Keeffe, 1929.",
+      "Painted by Martin Johnson Heade, 1875.",
       "Oil on canvas.",
-      "O’Keeffe is best known for close-up flower subjects whose magnified forms fill the entire space of each canvas.",
-      "Likely inspired by similar compositions in modern photography, these images are not only celebrations of natural forms, but also striking essays in abstract design."
+      "The Metropolitan Museum of Art, Gift of Mrs. J. Augustus Barnard, 1979."
     ],
     "aic_id": null
   },

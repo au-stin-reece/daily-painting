@@ -14,13 +14,13 @@ The shortcut formats the iPhone's current date with the `D` pattern (day of year
 
 ## Current batch: 2027 Q1
 
-The 2027 Q1 batch contains 13 paintings from the Art Institute of Chicago and 77 CC0 paintings from the Cleveland Museum of Art. The ordered selection and catalog records are in `curation/2027-q1.json`. Rebuild these wallpapers with the same renderer:
+The 2027 Q1 batch contains 11 paintings from the Art Institute of Chicago, 74 CC0 paintings from the Cleveland Museum of Art, and 5 CC0 paintings from The Metropolitan Museum of Art. The ordered selection and catalog records are in `curation/2027-q1.json`. Rebuild these wallpapers with the same renderer:
 
 ```
 python3 pipeline/build_batch.py curation/2027-q1.json
 ```
 
-This downloads the curated sources into `sources/full/`, renders them, and replaces the files in `site/`. Add `--offline` to use only cached sources. In the manifest, Cleveland paintings have `aic_id: null`; their museum record is identified by `url`.
+This downloads the curated sources into `sources/full/`, renders them, and replaces the files in `site/`. Add `--offline` to use only cached sources. In the manifest, Cleveland and Met paintings have `aic_id: null`; their museum record is identified by `url`.
 
 
 ## Pipeline
@@ -60,7 +60,7 @@ Create a Personal Automation so the shortcut runs every day.
 
 ## Images
 
-The paintings are open-access public-domain works from the Art Institute of Chicago and CC0 works from the Cleveland Museum of Art.
+The paintings are open-access public-domain works from the Art Institute of Chicago and CC0 works from the Cleveland Museum of Art and The Metropolitan Museum of Art.
 
 ## Studio Brasch variant
 

@@ -316,27 +316,29 @@
       "sha256": "159c60606f6d6d52ab2b6cd18710cee8a2574d6eb897c407fc5acd095d35c205"
     },
     {
-      "source": "aic",
-      "license": "public domain",
-      "url": "https://www.artic.edu/artworks/16617",
-      "image_url": "https://www.artic.edu/iiif/2/479aff61-784e-e833-fd82-50ba8c819514/full/!4000,4000/0/default.jpg",
+      "source": "met",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/437378",
+      "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP240599.jpg",
       "catalog": {
-        "id": 16617,
-        "title": "Chrysanthemums",
-        "artist_title": "Pierre-Auguste Renoir",
-        "artist_display": "Pierre-Auguste Renoir (French, 1841–1919)",
-        "date_display": "1881–82",
-        "date_start": 1881,
-        "date_end": 1882,
+        "id": 437378,
+        "title": "Bouquet in a Chinese Vase",
+        "artist_title": "Odilon Redon",
+        "artist_display": "Odilon Redon",
+        "date_display": "ca. 1912–14",
         "medium_display": "Oil on canvas",
-        "place_of_origin": "France",
-        "style_title": "Impressionism",
-        "credit_line": "Mr. and Mrs. Martin A. Ryerson Collection",
-        "dimensions": "54.8 × 65.8 cm (21 5/8 × 25 7/8 in.); Framed: 75.3 × 86.4 × 10.8 cm (29 5/8 × 34 × 4 1/4 in.)",
-        "is_public_domain": true,
-        "image_id": "479aff61-784e-e833-fd82-50ba8c819514"
+        "credit_line": "The Mr. and Mrs. Henry Ittleson Jr. Purchase Fund, 1964",
+        "description": "",
+        "accession_number": "64.266",
+        "is_public_domain": true
       },
-      "sha256": "18a2f3074d53610eeeb209cf72fda98bb6bc710a95f3be3bbe9d9971e2434e8d"
+      "sha256": "6e4fb0d83767d53a8109fca740a04c50f95350af5290cf6e2c3bcdd3f7de6840",
+      "crop_box": [
+        607,
+        12,
+        2376,
+        3857
+      ]
     },
     {
       "source": "cma",
@@ -357,27 +359,29 @@
       "sha256": "caf86a24e8b5d5c48cc2dee9cb6993795b0af9fa9ff951e270bd9be1da15b6c6"
     },
     {
-      "source": "aic",
-      "license": "public domain",
-      "url": "https://www.artic.edu/artworks/27952",
-      "image_url": "https://www.artic.edu/iiif/2/2cd8ec20-4fc8-5084-dc2c-a1c06a9cc699/full/!4000,4000/0/default.jpg",
+      "source": "met",
+      "license": "CC0",
+      "url": "https://www.metmuseum.org/art/collection/search/11737",
+      "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT64.jpg",
       "catalog": {
-        "id": 27952,
-        "title": "Still Life: Melon, Fish Jar",
-        "artist_title": "Imitator of Vincent van Gogh",
-        "artist_display": "Imitator of Vincent van Gogh (Dutch, 1853–1890)",
-        "date_display": "c. 1888",
-        "date_start": 1883,
-        "date_end": 1893,
-        "medium_display": "Oil on panel",
-        "place_of_origin": "Netherlands",
-        "style_title": "nineteenth century",
-        "credit_line": "Helen Birch Bartlett Memorial Collection",
-        "dimensions": "55.2 × 46.3 cm (21 3/4 × 18 1/4 in.)",
-        "is_public_domain": true,
-        "image_id": "2cd8ec20-4fc8-5084-dc2c-a1c06a9cc699"
+        "id": 11737,
+        "title": "Still Life with Cake",
+        "artist_title": "Raphaelle Peale",
+        "artist_display": "Raphaelle Peale",
+        "date_display": "1818",
+        "medium_display": "Oil on wood",
+        "credit_line": "Maria DeWitt Jesup Fund, 1959",
+        "description": "",
+        "accession_number": "59.166",
+        "is_public_domain": true
       },
-      "sha256": "39d7f7dd7507ecae17095a50fc97bbfa5f95eb65553f7b3863aca821bc820f23"
+      "sha256": "aa5d28184028652c0daeafe81245a959a32c64d088df1b7f9a3f1996201dd58f",
+      "crop_box": [
+        574,
+        21,
+        1788,
+        2661
+      ]
     },
     {
       "source": "cma",
@@ -557,22 +561,29 @@
       "sha256": "1db940589d3aba475a4da4bfc1aa67ce9d6aa10b6b435277f5d803ae4dc7b3c9"
     },
     {
-      "source": "cma",
+      "source": "met",
       "license": "CC0",
-      "url": "https://clevelandart.org/art/1922.358",
-      "image_url": "https://openaccess-cdn.clevelandart.org/1922.358/1922.358_print.jpg",
+      "url": "https://www.metmuseum.org/art/collection/search/436192",
+      "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP352741.jpg",
       "catalog": {
-        "id": 104197,
-        "title": "Murol in the Snow",
-        "artist_title": "Victor Charreton",
-        "artist_display": "Victor Charreton (French, 1864–1936), artist",
-        "date_display": "c. 1920",
+        "id": 436192,
+        "title": "Autumn: The Woodland Pond",
+        "artist_title": "Narcisse-Virgile Diaz de la Peña",
+        "artist_display": "Narcisse-Virgile Diaz de la Peña",
+        "date_display": "1867",
         "medium_display": "Oil on canvas",
-        "credit_line": "Gift of Mrs. Henry A. Everett for the Dorothy Burnham Everett Memorial Collection",
+        "credit_line": "Mr. and Mrs. Isaac D. Fletcher Collection, Bequest of Isaac D. Fletcher, 1917",
         "description": "",
-        "accession_number": "1922.358"
+        "accession_number": "17.120.214",
+        "is_public_domain": true
       },
-      "sha256": "766c3de6b5d9eb83e9eaff86ff4d1421d1b5eed3f1e257a71c7b05197ba95abe"
+      "sha256": "8f315f0b72a94f5d3490fd994869b4ae65e87c46628ed4c66f7c63756a237157",
+      "crop_box": [
+        2322,
+        24,
+        3677,
+        2969
+      ]
     },
     {
       "source": "cma",
@@ -920,22 +931,29 @@
       "sha256": "fa79f980995d20892f54c193df4c4bc1f31a2752e28f402676a79f7ed5cb426d"
     },
     {
-      "source": "cma",
+      "source": "met",
       "license": "CC0",
-      "url": "https://clevelandart.org/art/1919.32",
-      "image_url": "https://openaccess-cdn.clevelandart.org/1919.32/1919.32_print.jpg",
+      "url": "https://www.metmuseum.org/art/collection/search/11325",
+      "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT226485.jpg",
       "catalog": {
-        "id": 99750,
-        "title": "Niagara Falls",
-        "artist_title": "Augustin Satra",
-        "artist_display": "Augustin Satra (American, 1877–1909), artist",
-        "date_display": "c. 1906–9",
+        "id": 11325,
+        "title": "Sunset on the Sea",
+        "artist_title": "John Frederick Kensett",
+        "artist_display": "John Frederick Kensett",
+        "date_display": "1872",
         "medium_display": "Oil on canvas",
-        "credit_line": "Gift of Mrs. M. Satra, in memory of her husband",
+        "credit_line": "Gift of Thomas Kensett, 1874",
         "description": "",
-        "accession_number": "1919.32"
+        "accession_number": "74.3",
+        "is_public_domain": true
       },
-      "sha256": "df0d95df79a801d892e0d90a25abea8037254cf629550ab98764e2a7a6f94dc0"
+      "sha256": "742fca381d26fcfe2c0eeef52621ffa37011c0a45923af166dad41a75f0eadf9",
+      "crop_box": [
+        1322,
+        31,
+        2488,
+        2566
+      ]
     },
     {
       "source": "cma",
@@ -1676,22 +1694,29 @@
       "sha256": "9d1192f7e2822690099bf4e4f172293d6afafa99a83927a59ea01846bc2ae9e3"
     },
     {
-      "source": "cma",
+      "source": "met",
       "license": "CC0",
-      "url": "https://clevelandart.org/art/1930.2162",
-      "image_url": "https://openaccess-cdn.clevelandart.org/1930.2162/1930.2162_print.jpg",
+      "url": "https://www.metmuseum.org/art/collection/search/11051",
+      "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT9511.jpg",
       "catalog": {
-        "id": 172784,
-        "title": "White Flower",
-        "artist_title": "Georgia O'Keeffe",
-        "artist_display": "Georgia O'Keeffe (American, 1887–1986), artist",
-        "date_display": "1929",
+        "id": 11051,
+        "title": "Hummingbird and Apple Blossoms",
+        "artist_title": "Martin Johnson Heade",
+        "artist_display": "Martin Johnson Heade",
+        "date_display": "1875",
         "medium_display": "Oil on canvas",
-        "credit_line": "Hinman B. Hurlbut Collection",
-        "description": "O’Keeffe is best known for close-up flower subjects whose magnified forms fill the entire space of each canvas. Likely inspired by similar compositions in modern photography, these images are not only celebrations of natural forms, but also striking essays in abstract design. Although many critics interpreted O’Keeffe’s flower paintings as reflections of femininity in general and female sexuality in particular, the artist strongly opposed such readings. Throughout most of her career, she frequently attempted to persuade others to discuss her work without referring to her gender, writing on one occasion, “I have always been very annoyed at being referred to as a ‘woman artist’ rather than an ‘artist.’”",
-        "accession_number": "1930.2162"
+        "credit_line": "Gift of Mrs. J. Augustus Barnard, 1979",
+        "description": "",
+        "accession_number": "1979.490.11",
+        "is_public_domain": true
       },
-      "sha256": "b382da05ffb929e4c7f1ef2e83715a636d664be8e51912eac239b931b8448a8c"
+      "sha256": "db30c5cf4957efabdba2d903ccd1bd059fa4937e100e3b36222a0ffc0f959f77",
+      "crop_box": [
+        1468,
+        49,
+        2934,
+        3236
+      ]
     },
     {
       "source": "cma",

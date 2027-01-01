@@ -30,7 +30,7 @@ def manifest_entry(index: int, w: dict) -> dict:
     for key in ("description", "short_description"):
         a[key] = " ".join(s for s in sentences(a.get(key)) if 30 <= len(s) <= 280)
     is_aic = w["source"] == "aic"
-    museum = "Art Institute of Chicago" if is_aic else "Cleveland Museum of Art"
+    museum = {"aic": "Art Institute of Chicago", "cma": "Cleveland Museum of Art", "met": "The Metropolitan Museum of Art"}[w["source"]]
     artist = a.get("artist_title") or (a.get("artist_display") or "").split("\n")[0].strip() or "Unknown"
     facts = [
         f.replace("In the collection of the Art Institute of Chicago.", f"In the collection of the {museum}.")
@@ -52,7 +52,7 @@ def manifest_entry(index: int, w: dict) -> dict:
         "museum": museum,
         "url": w["url"],
         "facts": facts,
-        # Cleveland IDs belong to a different catalog; its record is in url.
+        # Other museums have different catalogs; their records are identified by url.
         "aic_id": a["id"] if is_aic else None,
     }
 
@@ -94,7 +94,16 @@ def render_one(args):
     index, w, outdir = args
     from PIL import Image
     with Image.open(source_path(w)) as im:
-        wp, info = render_wallpaper(im)
+        if "crop_box" in w:
+            from render import CANVAS, CLOCK_ZONE
+            x0, y0, x1, y1 = w["crop_box"]
+            if not (0 <= x0 < x1 <= im.width and 0 <= y0 < y1 <= im.height):
+                raise ValueError(f"Invalid crop for {index}: {w['crop_box']}")
+            wp = im.convert("RGB").crop((x0, y0, x1, y1)).resize(CANVAS, Image.Resampling.LANCZOS)
+            info = {"canvas": list(CANVAS), "mode": "curated-crop", "crop_box": [x0, y0, x1, y1],
+                    "source_size": list(im.size), "clock_zone_px": int(CANVAS[1] * CLOCK_ZONE), "filled": True}
+        else:
+            wp, info = render_wallpaper(im)
     dest = Path(outdir) / f"{index}.jpg"
     size = save_under_1mb(wp, dest)
     for quality in range(70, 39, -3):
@@ -119,7 +128,7 @@ def main():
     if len(set(keys)) != 90:
         raise SystemExit("Duplicate works")
     for w in works:
-        if w["source"] not in ("aic", "cma") or w["license"] not in ("public domain", "CC0"):
+        if w["source"] not in ("aic", "cma", "met") or w["license"] not in ("public domain", "CC0"):
             raise SystemExit(f"Unsupported source or license: {w.get('url')}")
         download(w, args.offline)
     manifest = [manifest_entry(i, w) for i, w in enumerate(works)]
